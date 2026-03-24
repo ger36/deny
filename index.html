@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deny</title>
+    <meta name="author" content="Gergo Peto">
+    <link rel="stylesheet" href="style.css">
+    <!--google sans-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <!--Zalano-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Zalando+Sans+Expanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section id="projectView" class="view">
+        <header>  
+            <div class="head-container"> 
+                
+                    <div class="logo" role="button" tabindex="0">
+                    
+                </div>
+                
+                <h1 id="Welcome">Check for configurations</h1>
+            </div>   
+            <tab-panels>
+                <div class="tabs">
+                    <button class="tablink" onclick="openTab(event, `tab1`)">Deny</button>
+                    <button class="tablink" onclick="openTab(event, `tab2`)">trunk/AP config</button>
+                    <button class="tablink" onclick="openTab(event, `tab3`)">phone, pc config</button>
+                    <button class="tablink" onclick="openTab(event, `tab4`)">Port security</button>
+                    <button class="tablink" onclick="openTab(event, `tab5`)">trouble shooting</button>
+                    <button class="tablink" onclick="openTab(event, `tab6`)">common vlans</button>
+                </div>
+            </tab-panels>
+        </header>
+        <!--tab 1 content-->
+        <div id="tab1" class="tabcontent">
+            <div>
+                <div id="button_container">
+                    <button id="big_button">Deny everything!</button>
+                </div>
+            </div>
+            <section id="code_content">
+                <div id="newbuttons">
+                    
+                </div>
+                <div id="code_container">
+                    <textarea class="deniable" placeholder="Paste your content here" wrap="off"></textarea>
+                </div>
+            </section>
+            <h3>
+                In this tab you can copy and paste switch configuration and put a no at the beginning, what you can change per row, can be useful if you want to remove just one detail e.g. mac address, later you may copy and paste back to the switch configuration. 
+            </h3>
+        </div>
+        <!--tab 2 content-->
+        <div id="tab2" class="tabcontent">
+            <h3>
+                description section needs to be filled<br>
+                switchport mode trunk<br>
+                switchport access vlan x<br>
+                switchport trunk allowed vlan X,X,X,XX,X,XXX,XX,X-XX<br>
+                switchport trunk native vlan XX<br>
+            </h3>
+        </div>
+        <!--tab 3 content-->
+        <div id="tab3" class="tabcontent">
+            <h3>
+                description Needs to be filled<br>
+                switchport access vlan xx<br>
+                switchport mode access<br>
+                switchport voice vlan x<br>
+                switchport port-security maximum 2<br>
+                switchport port-security<br>
+                switchport port-security violation protect<br>
+                switchport port-security mac-address sticky<br>
+                spanning-tree portfast <br>     
+            </h3>
+        </div>
+        <!--tab 4 content-->
+        <div id="tab4" class="tabcontent">
+            <h3>
+                switchport mode access<br>
+                switchport port-security maximum 2<br>
+                switchport port-security violation restrict<br>
+                switchport port-security mac-address sticky<br>
+                switchport port-security<br>
+                spanning-tree portfast edge<br>
+            </h3>
+        </div>
+        <!--tab 5 content-->
+        <div id="tab5" class="tabcontent">
+            <h3>
+                show int status<br>
+                show run<br>
+                Show port-security<br>
+                Show ip int brief<br>
+                shut<br>
+                no shut<br>
+                show interfaces<br>
+                show cdp neighbors detail<br>
+                show mac address-table<br>
+                show vtp status<br>
+                show access-lists<br>
+                default interface range gigabitEthernet 1/0/1-10<br>
+            </h3>
+        </div>
+        <div id="tab6" class="tabcontent">
+            <h3>
+                description Needs to be filled<br>
+                switchport access mode access<br>
+                switchport access vlan x
+                <br>
+                <br>
+                vlan X = phone<br>
+                vlan xx = domain pcs<br>
+                vlan XXX = Micros stations<br>
+                vlan XXX = guest vlan<br>
+            </h3>
+        </div>
+        
+        <footer id="end">
+            <section class="needed">
+            <h1>wr</h1>
+            <h2>needs to be put at the end!! - so changes will be saved</h2>
+            <h3>I would like to dedicate this project for junior network assistants, just change the vlan numbers in the .html. </h3>
+        </section>
+        </footer>
+        <script src="app.js"></script>
+        
+    </section>
+</body>
+</html>
